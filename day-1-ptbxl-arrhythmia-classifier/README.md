@@ -10,7 +10,7 @@ Multi-label 12-lead ECG classifier on [PTB-XL](https://physionet.org/content/ptb
 
 ## Run
 
-Colab (T4): open `train_colab.ipynb` and Run all. Local:
+Colab (T4): [open the notebook](https://colab.research.google.com/github/aryan9-6-5/MedTech-Suite/blob/main/day-1-ptbxl-arrhythmia-classifier/train_colab.ipynb), choose Runtime > Change runtime type > T4 GPU, then Run all (about 20 to 30 minutes). The last cell downloads the trained model. Local:
 
 ```bash
 pip install -r requirements.txt
