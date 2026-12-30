@@ -29,7 +29,7 @@ cd src && python train.py && python evaluate.py
 | HYP | 0.896 | 0.603 |
 | **Macro** | **0.921** | |
 
-Validation macro AUROC peaked at epoch 19 (0.924) and drifted down afterwards, so the saved model is the epoch-19 checkpoint selected on fold 9. Fold 10 was used once. This is one seed with no confidence intervals, and it sits slightly below the best published PTB-XL benchmark numbers, so treat it as a solid baseline, not a state-of-the-art claim.
+Validation macro AUROC peaked at epoch 19 (0.924) and drifted down afterwards, so the saved model is the epoch-19 checkpoint selected on fold 9. Fold 10 was used once. A second run of the notebook on 30 December 2026 gave 0.921 again (same seed). There are no confidence intervals, and it sits slightly below the best published PTB-XL benchmark numbers, so treat it as a solid baseline, not a state-of-the-art claim.
 
 Saliency (`results/saliency_mi.png`) is plain input-gradient magnitude. On the example shown it is diffuse across the trace and does not isolate a single waveform segment, so it shows sensitivity, not a clinical explanation.
 
