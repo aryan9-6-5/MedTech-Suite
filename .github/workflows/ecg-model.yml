@@ -1,0 +1,34 @@
+name: Check the ECG model
+
+# Downloads the public PTB-XL test data and confirms the score of the model used in the demo.
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/ecg-demo]
+    paths: [demo/export_samples.py, demo/model.onnx]
+
+permissions:
+  contents: write
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install wfdb numpy pandas scikit-learn onnxruntime
+      - name: Download PTB-XL (100 Hz)
+        working-directory: day-1-ptbxl-arrhythmia-classifier
+        run: |
+          mkdir -p data
+          aws configure set default.s3.max_concurrent_requests 64
+          aws s3 sync --no-sign-request --only-show-errors s3://physionet-open/ptb-xl/1.0.3/records100 data/records100
+          for f in ptbxl_database.csv scp_statements.csv; do aws s3 cp --no-sign-request --only-show-errors s3://physionet-open/ptb-xl/1.0.3/$f data/; done
+      - run: python demo/export_samples.py
+      - if: github.ref == 'refs/heads/feat/ecg-demo'
+        run: |
+          git config user.name "Aryan Hanumakonda"; git config user.email 965aryanhanumakonda@gmail.com
+          git add demo/ecgs.json demo/ecgs.bin && git commit -m "ECGs for the demo, drawn at random from the test fold" && git push
