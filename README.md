@@ -14,7 +14,7 @@ Often it does not. Same model and data, only the test changed:
 Three of the projects set pass marks before training. Two were met: a stronger encoder for polyps, and a seizure model that uses each patient's own baseline (25 of 35 seizures caught, 0.53 false alarms an hour, 5 patients). Two were missed and are reported that way: stain augmentation, and an earlier attempt at the seizure model.
 
 ## Try it
-**https://ECGLINK**: look at a real ECG, guess what is wrong, then see what the model and the doctors said. Hide parts of the ECG and watch the model change its mind. It runs in your browser and is a research demo, not medical advice.
+**https://medtech-ecg.vercel.app**: look at a real ECG, guess what is wrong, then see what the model and the doctors said. Hide parts of the ECG and watch the model change its mind. It runs in your browser and is a research demo, not medical advice.
 
 The score of the exact model in the demo (macro AUROC 0.921 on all 2,158 test ECGs) can be checked by anyone: run [Check the ECG model](.github/workflows/ecg-model.yml) from the Actions tab. It downloads the public data and fails if the score does not match. A second training run gave the same 0.921.
 
