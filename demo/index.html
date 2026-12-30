@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you read this heartbeat?</title>
+<meta name="description" content="Look at a real ECG, guess what is wrong, then see what a neural network and the doctors said. A research demo, not medical advice.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b3d3a'/><path d='M3 18h7l3-10 5 17 3-7h8' fill='none' stroke='%23ffd166' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Can you read this heartbeat?</h1>
+  <p id="score" aria-live="polite">Guess what is wrong, if anything. A neural network guesses too.</p>
+</header>
+<main>
+  <div class="paper"><canvas id="ecg" role="img" aria-label="A 12-lead ECG, ten seconds long"></canvas></div>
+  <section id="guess">
+    <h2>What do you think?</h2>
+    <div id="choices" class="choices"></div>
+  </section>
+  <section id="result" hidden>
+    <h2 id="verdict" tabindex="-1"></h2>
+    <div class="columns">
+      <div>
+        <h3>The model's scores</h3>
+        <div id="bars"></div>
+      </div>
+      <div>
+        <h3>Cover part of the ECG</h3>
+        <p>Each name is one view of the heart. Hide some and watch the model change its mind.</p>
+        <div id="leads" class="leads"></div>
+        <p id="covered" aria-live="polite"></p>
+      </div>
+    </div>
+    <button id="next">Next heartbeat</button>
+  </section>
+  <p id="problem" role="alert"></p>
+</main>
+<footer>
+  <h2>How good is it?</h2>
+  <p id="facts"></p>
+  <p>These 24 were drawn at random from ECGs the model never saw in training, mistakes included. Some ECGs have more than one label, and any of them counts as right.</p>
+  <p><strong>A research demo, not a medical device.</strong> It cannot tell you anything about your own heart. If you have chest pain or feel unwell, get medical help now.</p>
+  <p class="small">ECGs: <a href="https://physionet.org/content/ptb-xl/1.0.3/">PTB-XL</a>, Wagner et al., CC BY 4.0, shown at 100 readings a second. The model runs in your browser. <a href="https://github.com/aryan9-6-5/MedTech-Suite">Code and honest test results</a></p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

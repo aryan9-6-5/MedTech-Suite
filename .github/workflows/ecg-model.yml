@@ -3,12 +3,11 @@ name: Check the ECG model
 # Downloads the public PTB-XL test data and confirms the score of the model used in the demo.
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/ecg-demo]
-    paths: [demo/export_samples.py, demo/model.onnx]
+  pull_request:
+    paths: [demo/export_samples.py, demo/model.onnx, demo/ecgs.json]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   score:
@@ -28,7 +27,5 @@ jobs:
           aws s3 sync --no-sign-request --only-show-errors s3://physionet-open/ptb-xl/1.0.3/records100 data/records100
           for f in ptbxl_database.csv scp_statements.csv; do aws s3 cp --no-sign-request --only-show-errors s3://physionet-open/ptb-xl/1.0.3/$f data/; done
       - run: python demo/export_samples.py
-      - if: github.ref == 'refs/heads/feat/ecg-demo'
-        run: |
-          git config user.name "Aryan Hanumakonda"; git config user.email 965aryanhanumakonda@gmail.com
-          git add demo/ecgs.json demo/ecgs.bin && git commit -m "ECGs for the demo, drawn at random from the test fold" && git push
+      - name: The demo shows exactly these ECGs and scores
+        run: git diff --exit-code --stat demo/ecgs.bin
